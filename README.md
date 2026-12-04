@@ -1,20 +1,4 @@
-<!--
-  DATASET CARD TEMPLATE. Replace every {{PLACEHOLDER}} below, then DELETE THIS COMMENT BEFORE PUBLISHING.
-
-  Placeholders:
-    {{OVERVIEW}}        2-3 sentences: what is in the sample
-    {{USE_CASES}}       Bullet list of model tasks / use cases
-    {{SUBFOLDER_1}}, {{SUBFOLDER_2}}            Names of subfolders inside data/ (add or remove lines as needed)
-    {{SUBFOLDER_1_DESC}}, {{SUBFOLDER_2_DESC}}  One-line description of each subfolder
-    {{FILE_COUNT}}      Total number of image files in data/
-    {{TOTAL_SIZE}}      Total size of data/, e.g. 120 MB
-    {{HF_URL}}          Hugging Face dataset URL
-    {{KAGGLE_URL}}      Kaggle dataset URL
-
-  Rule: delete this comment before publishing.
--->
-
-# DepositPhotos 515 Car Images Dataset (Sample) Dataset (Sample)
+# DepositPhotos 515 Car Images Dataset (Sample)
 
 > [!NOTE]
 > This is a free sample of a larger commercially licensed dataset. Need the full dataset or a custom collection?
@@ -22,13 +6,17 @@
 
 ## Overview
 
-{{OVERVIEW}}
+A curated sample of 515 high-quality car images from the DepositPhotos library: exteriors, interiors and details of passenger cars, SUVs and other vehicles, on roads, in cities and in nature. Every image is an original, full-resolution JPEG and comes with the description, keywords and dimensions from the DepositPhotos catalogue.
 
 All assets are reviewed by DepositPhotos moderation.
 
 **Use cases:**
 
-{{USE_CASES}}
+- Vehicle recognition and image classification
+- Object detection of cars and their parts
+- Image captioning and image-to-text models
+- Text-to-image and other generative models
+- Vision-language model training and evaluation
 
 ## Dataset structure
 
@@ -38,12 +26,11 @@ All assets are reviewed by DepositPhotos moderation.
 ├── LICENSE.md
 ├── metadata.csv
 └── data/
-    ├── {{SUBFOLDER_1}}/    # {{SUBFOLDER_1_DESC}}
-    └── {{SUBFOLDER_2}}/    # {{SUBFOLDER_2_DESC}}
+    └── <deposit_item_id>.jpg    # 515 car images
 ```
 
-- Number of files: {{FILE_COUNT}}
-- Total size: {{TOTAL_SIZE}}
+- Number of files: 515
+- Total size: 5.0 GB
 
 ## Metadata fields
 
@@ -51,12 +38,12 @@ All assets are reviewed by DepositPhotos moderation.
 
 | Column | Description |
 |---|---|
-| `file_name` | Path to the image relative to `metadata.csv`, e.g. `data/{{SUBFOLDER_1}}/123456789.jpg` |
+| `file_name` | Path to the image relative to `metadata.csv`, e.g. `data/123456789.jpg` |
 | `deposit_item_id` | DepositPhotos item ID |
 | `description` | Item description |
-| `title` | Item title |
+| `title` | Item title (empty for many items) |
 | `keywords` | Keywords describing the item |
-| `type` | Item type (e.g. photo) |
+| `type` | Item type: `photo` or `illustration` |
 | `height` | Image height in pixels |
 | `width` | Image width in pixels |
 | `extension` | File extension, e.g. `jpg` |
@@ -92,8 +79,7 @@ print(ds["train"][0])
 
 ## Also available on
 
-- Hugging Face: {{HF_URL}}
-- Kaggle: {{KAGGLE_URL}}
+- Hugging Face: https://huggingface.co/datasets/Depositphotos/car-images-515
 
 ## License
 
